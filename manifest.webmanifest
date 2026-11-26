@@ -1,0 +1,10 @@
+{
+  "name": "Tablero de Producción · Sermeind",
+  "short_name": "Producción",
+  "start_url": "./?v=inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1630",
+  "theme_color": "#0b1630",
+  "lang": "es"
+}
