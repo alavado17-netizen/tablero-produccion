@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1630">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Producción">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Tablero de Producción · Sermeind</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1630;overflow:hidden}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #cargando{position:fixed;inset:0;display:grid;place-items:center;color:#9aa8bf;font:600 16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="cargando">Cargando Tablero de Producción…</div>
+<iframe id="app" title="Tablero de Producción" allow="fullscreen; clipboard-write; screen-wake-lock" allowfullscreen></iframe>
+<script>
+  // Portal del Tablero de Producción: abre la aplicación de Google Apps Script sin el aviso de Google.
+  var APP='https://script.google.com/macros/s/AKfycbzdhCUVMRFv3g6EkdT-PC4yQJfayTm7GXrLBX8avblkxMhqC7tcYKKKeb5TVoTGeXM7zw/exec';
+  var v=(new URLSearchParams(location.search).get('v')||'inicio').replace(/[^A-Za-z0-9-]/g,'').slice(0,60);
+  var f=document.getElementById('app');
+  f.onload=function(){var c=document.getElementById('cargando'); if(c) c.remove();};
+  f.src=APP+'?v='+encodeURIComponent(v);
+</script>
+</body>
+</html>
